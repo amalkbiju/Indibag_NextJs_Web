@@ -21,7 +21,6 @@ export default function HomePage() {
   const threeCanvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const particlesRef = useRef<THREE.Points | null>(null);
 
   // Mouse tracking for parallax effects
   useEffect(() => {
@@ -638,7 +637,7 @@ This inquiry was submitted through EmrysTec.com
         <div className="max-w-4xl mx-auto px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl md:text-6xl font-thin mb-6 text-gray-900 tracking-tight">
-              Let's Create Together
+              Let s Create Together
             </h2>
             <p className="text-xl text-gray-600 font-light">
               Ready to transform your vision into reality?
