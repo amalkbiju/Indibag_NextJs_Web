@@ -2,8 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import * as THREE from "three";
-
+import { useRouter } from "next/navigation";
 export default function HomePage() {
+  const router = useRouter();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -250,16 +252,27 @@ This inquiry was submitted through EmrysTec.com
             Emrys Tec
           </div>
           <div className="hidden md:flex space-x-10">
-            {["Home", "Services", "Portfolio", "Contact"].map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className="relative text-gray-700 hover:text-gray-900 transition-all duration-300 font-medium group"
-              >
-                {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 group-hover:w-full"></span>
-              </button>
-            ))}
+            {["Home", "Services", "Portfolio", "Contact"].map((item) => {
+              const sectionId = item.toLowerCase();
+
+              return (
+                <button
+                  key={item}
+                  onClick={() => {
+                    console.log("Section ID:", sectionId);
+                    if (sectionId === "portfolio") {
+                      router.push("/about");
+                    } else {
+                      scrollToSection(sectionId);
+                    }
+                  }}
+                  className="relative text-gray-700 hover:text-gray-900 transition-all duration-300 font-medium group"
+                >
+                  {item}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 group-hover:w-full"></span>
+                </button>
+              );
+            })}
           </div>
           <div className="md:hidden">
             <button className="text-gray-900 hover:scale-110 transition-transform duration-200">
